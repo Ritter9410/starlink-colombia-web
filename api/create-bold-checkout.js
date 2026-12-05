@@ -11,6 +11,7 @@ const CATALOG = Object.freeze({
   'peakdo-linkpower-1': { name: 'Power Bank Peakdo Linkpower 1 27.500 mAh para Starlink Mini', price: 450000, stock: 99 },
   'apowking-r100': { name: 'Generador Solar Apowking de 200 W de Pico, 100 W de Potencia', price: 565518, stock: 99 },
   'ecoflow-river-2-max': { name: 'Estación de energía portátil EcoFlow RIVER 2 Max 500 W', price: 1500000, stock: 99 },
+  'anker-solix-c200-dc': { name: 'Estación de Energía Portátil Anker SOLIX C200 DC, 192Wh, 200W', price: 759400, stock: 99 },
   'mini-fixed-mount': { name: 'Soporte de montaje fijo Starlink Mini con brazo largo ajustable para canal de acero, adaptador para pared y techo', price: 150000, stock: 99 },
   'starlink-mini-rv-mount': { name: 'Kit de Montaje para Starlink Mini para RV, Yate, Caravana - Soporte para Techo y Abrazadera para Poste con Tubo de Aleación de Aluminio', price: 150000, stock: 99 },
   'starlink-pivot-mount': { name: 'Soporte Giratorio Metálico Pivot Starlink V4 Gen 3 Gris Oscuro', price: 239900, stock: 99 },
