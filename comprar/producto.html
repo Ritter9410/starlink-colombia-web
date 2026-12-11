@@ -39,6 +39,7 @@
     .main-image { position: relative; display: grid; place-items: center; min-height: 390px; padding: 36px; border: 1px solid rgba(16, 27, 54, .08); border-radius: 28px; background: rgba(255, 255, 255, .76); box-shadow: 0 24px 70px rgba(16, 27, 54, .08); overflow: hidden; }
     .main-image img { display: none; width: 100%; max-height: 450px; object-fit: contain; }
     .main-image img[src*="starlink-v4-tripod-view"] { width: 85%; height: 100%; max-height: 100%; object-fit: contain; }
+    .main-image img[src*="starlink-mini-tripod-kit"] { width: 90%; max-height: 420px; object-fit: contain; }
     .main-image img.active { display: block; animation: appear .22s ease-out; }
     @keyframes appear { from { opacity: .5; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
     .gallery-arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.94); color: var(--ink); cursor: pointer; transform: translateY(-50%); }
@@ -55,7 +56,14 @@
     .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: #46c49d; content: ""; }
     h1 { max-width: 520px; margin: 16px 0 13px; font-size: clamp(36px, 5vw, 54px); line-height: 1; letter-spacing: -.06em; }
     body[data-product-id="starlink-v4-tripod"] h1 { max-width: 620px; font-size: clamp(30px, 3.8vw, 40px); line-height: 1.08; letter-spacing: -.05em; }
+    body[data-product-id="starlink-mini-tripod-kit"] h1 { max-width: 620px; font-size: clamp(30px, 3.8vw, 40px); line-height: 1.08; letter-spacing: -.05em; }
     .description { max-width: 440px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .product-features { margin-top: 54px; padding: 28px; border: 1px solid rgba(16,27,54,.09); border-radius: 24px; background: rgba(255,255,255,.72); box-shadow: 0 16px 42px rgba(16,27,54,.055); }
+    .product-features[hidden] { display: none; }
+    .product-features h2 { margin: 0 0 17px; font-size: clamp(22px,3vw,30px); letter-spacing: -.045em; }
+    .product-feature-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 11px; }
+    .product-feature { min-height: 74px; display: flex; align-items: center; padding: 15px 16px; border: 1px solid var(--line); border-radius: 15px; background: #fff; color: #35415a; font-size: 12px; line-height: 1.6; }
+    .product-feature::before { content: ""; width: 7px; height: 7px; flex: none; margin-right: 11px; border-radius: 50%; background: #3155d9; box-shadow: 0 0 0 4px rgba(49,85,217,.09); }
     .variant-picker { display:grid;gap:7px;max-width:280px;margin-top:20px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.72); }
     .variant-picker[hidden] { display:none; }
     .variant-picker label { color:var(--ink);font-size:11px;font-weight:800; }
@@ -97,7 +105,9 @@
       .thumb { width: 56px; height: 56px; }
       .copy { padding: 0 3px; }
       h1 { max-width: 460px; font-size: clamp(34px, 10vw, 46px); }
-      body[data-product-id="starlink-v4-tripod"] h1 { font-size: clamp(27px, 7.5vw, 33px); }
+      body[data-product-id="starlink-v4-tripod"] h1,body[data-product-id="starlink-mini-tripod-kit"] h1 { font-size: clamp(27px, 7.5vw, 33px); }
+      .product-features { margin-top: 36px; padding: 19px; border-radius: 19px; }
+      .product-feature-grid { grid-template-columns: 1fr; gap: 8px; }
       .price { margin-top: 20px; }
     }
     @media (max-width: 380px) {
@@ -178,6 +188,10 @@
           <a class="back" href="/">Volver a Starlink Colombia</a>
         </div>
       </article>
+      <section class="product-features" id="productFeaturesSection" aria-labelledby="productFeaturesTitle" hidden>
+        <h2 id="productFeaturesTitle">Características y usos</h2>
+        <div class="product-feature-grid" id="productFeatureGrid"></div>
+      </section>
     </main>
   </div>
 
@@ -302,6 +316,23 @@
             ['../starlink-v4-tripod-view-1.png', 'Soporte trípode Starlink V4 ajustable, vista completa sin fondo'],
             ['../starlink-v4-tripod-view-2.png', 'Antena Starlink instalada sobre el trípode V4, sin fondo'],
             ['../starlink-v4-tripod-view-folded.png', 'Trípode Starlink V4 plegado para transportar, sin fondo']
+          ]
+        },
+        'starlink-mini-tripod-kit': {
+          name: 'Soporte de Trípode Mini Starlink, Kit de Montaje de Poste para Satélite con Altura e Inclinación Ajustables, con Adaptador de Tubo Original, Portátil', tag: 'Accesorio · Trípode Starlink Mini',
+          description: 'Kit portátil para montar Starlink Mini sobre un poste o trípode. Permite ajustar la altura y la inclinación e incluye el adaptador de tubo original y un bloque de aluminio para la antena. Compacto y resistente, es útil en casa, en el jardín, el parque o al acampar.',
+          price: 119000, stock: 99,
+          features: [
+            'Muy portátil, compacto y resistente.',
+            'Materiales de gran calidad para uso al aire libre.',
+            'Incluye bloque de aluminio diseñado para Starlink Mini y adaptador de tubo original.',
+            'Altura e inclinación ajustables; medidas indicadas en el material: 11,9 cm y 6,1 cm.',
+            'Usos sugeridos: camping, parque y jardín.'
+          ],
+          images: [
+            ['../starlink-mini-tripod-kit-view-1.png', 'Kit completo de trípode portátil para Starlink Mini, con antena y accesorios, fondo transparente'],
+            ['../starlink-mini-tripod-kit-view-2.png', 'Starlink Mini montada en el trípode ajustable con adaptador de aluminio, fondo transparente'],
+            ['../starlink-mini-tripod-kit-detail.png', 'Detalle del bloque de aluminio y el adaptador de tubo del trípode Starlink Mini, fondo transparente']
           ]
         },
         'dc-extension-cable-55x21': {
@@ -536,6 +567,17 @@
       document.querySelector('meta[property="og:image"]').content = new URL(product.images[0][0], window.location.href).href;
       document.getElementById('productTag').textContent = product.tag;
       document.getElementById('productDescription').textContent = product.description;
+      if (Array.isArray(product.features) && product.features.length) {
+        const featureSection = document.getElementById('productFeaturesSection');
+        const featureGrid = document.getElementById('productFeatureGrid');
+        product.features.forEach(feature => {
+          const item = document.createElement('div');
+          item.className = 'product-feature';
+          item.textContent = feature;
+          featureGrid.appendChild(item);
+        });
+        featureSection.hidden = false;
+      }
 
       slides = product.images.map(([src, alt], index) => {
         const image = document.createElement('img');
