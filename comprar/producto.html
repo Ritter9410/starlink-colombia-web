@@ -38,6 +38,7 @@
     .gallery { min-width: 0; }
     .main-image { position: relative; display: grid; place-items: center; min-height: 390px; padding: 36px; border: 1px solid rgba(16, 27, 54, .08); border-radius: 28px; background: rgba(255, 255, 255, .76); box-shadow: 0 24px 70px rgba(16, 27, 54, .08); overflow: hidden; }
     .main-image img { display: none; width: 100%; max-height: 450px; object-fit: contain; }
+    .main-image img[src*="starlink-v4-tripod-view"] { width: 85%; height: 100%; max-height: 100%; object-fit: contain; }
     .main-image img.active { display: block; animation: appear .22s ease-out; }
     @keyframes appear { from { opacity: .5; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
     .gallery-arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.94); color: var(--ink); cursor: pointer; transform: translateY(-50%); }
@@ -53,6 +54,7 @@
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: #46c49d; content: ""; }
     h1 { max-width: 520px; margin: 16px 0 13px; font-size: clamp(36px, 5vw, 54px); line-height: 1; letter-spacing: -.06em; }
+    body[data-product-id="starlink-v4-tripod"] h1 { max-width: 620px; font-size: clamp(30px, 3.8vw, 40px); line-height: 1.08; letter-spacing: -.05em; }
     .description { max-width: 440px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
     .variant-picker { display:grid;gap:7px;max-width:280px;margin-top:20px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.72); }
     .variant-picker[hidden] { display:none; }
@@ -95,6 +97,7 @@
       .thumb { width: 56px; height: 56px; }
       .copy { padding: 0 3px; }
       h1 { max-width: 460px; font-size: clamp(34px, 10vw, 46px); }
+      body[data-product-id="starlink-v4-tripod"] h1 { font-size: clamp(27px, 7.5vw, 33px); }
       .price { margin-top: 20px; }
     }
     @media (max-width: 380px) {
@@ -499,6 +502,8 @@
         feedback.textContent = 'Este enlace de producto no es válido.';
         return;
       }
+
+      document.body.dataset.productId = productId;
 
       if (Array.isArray(product.variants) && product.variants.length) {
         product.variants.forEach(variant => {
