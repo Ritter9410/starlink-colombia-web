@@ -71,6 +71,8 @@
     .price { display: flex; align-items: baseline; gap: 10px; margin: 28px 0 6px; }
     .price strong { font-size: clamp(30px, 4vw, 38px); letter-spacing: -.05em; }
     .price span { color: var(--muted); font-size: 12px; }
+    .price .price-before { color: var(--muted); font-size: clamp(15px, 2vw, 19px); font-weight: 750; white-space: nowrap; }
+    .price strong.price-sale { color: #b3222f; }
     .add-cart-inline { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-left: 2px; padding: 0 10px; border: 1px solid rgba(49,85,217,.2); border-radius: 999px; background: #eef1ff; color: #2946bd; font-size: 11px; font-weight: 800; white-space: nowrap; cursor: pointer; }
     .add-cart-inline:hover { background: #e0e7ff; }
     .add-cart-inline svg { width: 15px; height: 15px; }
@@ -189,7 +191,7 @@
             <select id="productVariantSelect" aria-label="Selecciona la longitud del cable"></select>
           </div>
           <div class="price-row">
-            <div class="price"><strong id="totalPrice">$1.199.000</strong><span>COP</span><button class="add-cart-inline" id="addToCartButton" type="button" aria-label="Agregar este producto al carrito"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>Agregar</button></div>
+            <div class="price"><del id="originalPrice" class="price-before" hidden></del><strong id="totalPrice">$1.199.000</strong><span>COP</span><button class="add-cart-inline" id="addToCartButton" type="button" aria-label="Agregar este producto al carrito"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>Agregar</button></div>
             <div class="quantity">
               <span>Cantidad</span>
               <div class="quantity-control" aria-label="Cantidad del producto">
@@ -555,6 +557,7 @@
       const feedback = document.getElementById('feedback');
       const quantityOutput = document.getElementById('quantityOutput');
       const totalPrice = document.getElementById('totalPrice');
+      const originalPrice = document.getElementById('originalPrice');
       const quantityMinus = document.getElementById('quantityMinus');
       const quantityPlus = document.getElementById('quantityPlus');
       const headerCartCount = document.getElementById('headerCartCount');
@@ -662,13 +665,15 @@
       function updateQuantity() {
         const price = currentPrice();
         const stock = currentStock();
+        const isHolidaySale = !['mini-x', 'standard-v4', 'starlink-standard-v5-kit'].includes(productId);
         quantityOutput.textContent = String(quantity);
         totalPrice.textContent = formatCOP(price * quantity);
+        totalPrice.classList.toggle('price-sale', isHolidaySale);
+        originalPrice.hidden = !isHolidaySale;
+        originalPrice.textContent = isHolidaySale ? `Antes ${formatCOP(price * 2)}` : '';
         quantityMinus.disabled = quantity <= 1;
         quantityPlus.disabled = quantity >= stock;
-        const saleNote = ['mini-x', 'standard-v4', 'starlink-standard-v5-kit'].includes(productId)
-          ? ''
-          : `Promoción navideña: 50% de descuento (antes ${formatCOP(price * 2)} COP) · `;
+        const saleNote = isHolidaySale ? 'Promoción navideña · 50% de descuento · ' : '';
         document.getElementById('priceNote').textContent = `${saleNote}${formatCOP(price)} COP por unidad · ${selectedVariant ? selectedVariant.label : stock === 1 ? '1 unidad disponible' : 'elige la cantidad que deseas'}`;
         const message = `Hola, quiero hablar con un asesor sobre ${currentName()}. Cantidad: ${quantity}. Total: ${formatCOP(price * quantity)} COP. ¿Me ayudan a confirmar disponibilidad y entrega?`;
         advisorButton.href = `https://wa.me/573159638526?text=${encodeURIComponent(message)}`;
