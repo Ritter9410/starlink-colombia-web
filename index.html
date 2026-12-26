@@ -1269,10 +1269,35 @@
     #equipos .product-card .v5-launch-badge { display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:7px 10px;border:1px solid rgba(255,255,255,.42)!important;border-radius:999px;background:linear-gradient(110deg,#087cc4,#09aab5)!important;box-shadow:0 7px 15px rgba(8,124,196,.2);color:#fff!important;font-size:9px;font-weight:850;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;white-space:normal; }
     #equipos .product-card .v5-launch-badge::before { content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#fef08a;box-shadow:0 0 0 3px rgba(255,255,255,.16); }
     @media (max-width:360px) { #equipos .product-card .v5-launch-badge { padding:6px 7px;font-size:7px;letter-spacing:.03em; } }
+    /* Temporada navideña */
+    :root { --holiday-green:#0f593c;--holiday-green-light:#1d7952;--holiday-red:#ad3440;--holiday-gold:#e4c276; }
+    .holiday-strip { min-height:34px;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 16px;background:linear-gradient(100deg,#0c4a33,#176544 48%,#0c4a33);border-bottom:1px solid rgba(228,194,118,.48);color:#fff7e4;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;text-transform:uppercase; }
+    .holiday-strip span { color:var(--holiday-gold);font-size:13px; }
+    header { background:rgba(9,48,36,.84);border-bottom-color:rgba(228,194,118,.28); }
+    .nav-links { color:#f3f4ec; }
+    .nav-links a:hover { color:#f0cf82; }
+    .cart-link { border-color:rgba(228,194,118,.55); }
+    .button,.button:hover,.cta-box .button,.cta-box .button:hover { background:linear-gradient(135deg,#b53a45,#8d2734);color:#fff;box-shadow:0 8px 22px rgba(120,25,39,.26); }
+    .button-light { background:rgba(13,58,42,.78);color:#fff;border-color:rgba(228,194,118,.45); }
+    .button-light:hover { background:#164d38;color:#fff; }
+    .product-card { border-color:rgba(228,194,118,.3); }
+    .product-card:hover { border-color:rgba(228,194,118,.72); }
+    .tag { color:#eff8ef!important;background:rgba(20,100,68,.72)!important;border:1px solid rgba(161,211,177,.34); }
+    .catalog-kicker,.eyebrow,.band .eyebrow { color:#e3c174; }
+    .eyebrow i { background:#b3424a;box-shadow:0 0 0 4px rgba(179,66,74,.18); }
+    .trustbar { border-color:rgba(228,194,118,.24); }
+    .band { background:linear-gradient(120deg,#0d3e2d,#14271f 76%);border-color:rgba(228,194,118,.18); }
+    .step-num,.fit-symbol { background:rgba(228,194,118,.14);color:#f0d48f; }
+    .stock { color:#b8efca!important; }
+    .stock:before { background:#83d5a0;box-shadow:0 0 10px rgba(131,213,160,.65); }
+    .holiday-sparkle { position:fixed;z-index:1;top:112px;right:clamp(12px,3vw,42px);pointer-events:none;color:rgba(241,211,141,.46);font-size:22px;text-shadow:0 0 18px rgba(241,211,141,.35); }
+    @media (max-width:680px) { .holiday-strip { min-height:30px;padding:6px 8px;font-size:8px;letter-spacing:.07em; } }
+    @media (prefers-reduced-motion: reduce) { .holiday-sparkle { display:none; } }
   </style>
 </head>
 <body>
   <header>
+    <div class="holiday-strip"><span aria-hidden="true">✦</span> Temporada navideña · Tecnología para compartir momentos <span aria-hidden="true">✦</span></div>
     <div class="wrap nav">
       <a class="brand brand-header" href="#inicio" aria-label="Starlink Colombia, inicio">
         <img class="starlink-symbol starlink-icon" src="./starlink-icon.png" alt="" aria-hidden="true">
@@ -1305,6 +1330,7 @@
     </section>
   </header>
   <main>
+    <span class="holiday-sparkle" aria-hidden="true">✧</span>
     <section class="hero" id="inicio">
       <div class="hero-orbit" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="auto" tabindex="-1"><source src="./starlink-orbit.mp4" type="video/mp4"><source src="./starlink-orbit-enhanced.mp4" type="video/mp4"></video></div>
       <div class="wrap hero-grid availability-only">
