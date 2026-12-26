@@ -124,8 +124,6 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     /* Temporada navideña */
     :root { --holiday-green:#0f593c;--holiday-red:#ad3440;--holiday-gold:#d7b96e; }
-    .holiday-strip { min-height:34px;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 14px;background:linear-gradient(100deg,#0c4a33,#176544 48%,#0c4a33);border-bottom:1px solid rgba(228,194,118,.48);color:#fff7e4;font-size:9px;font-weight:800;letter-spacing:.1em;text-align:center;text-transform:uppercase; }
-    .holiday-strip span { color:var(--holiday-gold);font-size:12px; }
     header { background:rgba(9,48,36,.9);border-bottom-color:rgba(228,194,118,.3); }
     .header-cart { border-color:rgba(228,194,118,.4);color:#fff7e4; }
     .header-cart-count { background:#ad3440; }
@@ -137,14 +135,28 @@
     .add-cart-inline:hover { background:#dfefe2; }
     .product-features { border-color:rgba(15,89,60,.16); }
     .product-feature::before { background:#ad3440;box-shadow:0 0 0 4px rgba(173,52,64,.09); }
-    @media (max-width:720px) { .holiday-strip { min-height:30px;padding:6px 7px;font-size:8px;letter-spacing:.06em; } }
   </style>
+  <link rel="stylesheet" href="../holiday-season.css">
   <link rel="stylesheet" href="../public-polish.css">
 </head>
-<body class="purchase-page">
+<body class="purchase-page holiday-season">
+  <div class="holiday-fall" aria-hidden="true">
+    <span class="flake" style="--x:5%;--delay:-5s;--duration:16s;--drift:30px;--size:20px;--tone:#fff">❄</span>
+    <span class="flake" style="--x:14%;--delay:-13s;--duration:23s;--drift:-24px;--size:14px;--tone:#d7b96e">✦</span>
+    <span class="flake" style="--x:24%;--delay:-2s;--duration:16s;--drift:34px;--size:22px;--tone:#fff">❅</span>
+    <span class="flake" style="--x:34%;--delay:-10s;--duration:21s;--drift:-28px;--size:15px;--tone:#d9f2e3">❄</span>
+    <span class="flake" style="--x:44%;--delay:-18s;--duration:26s;--drift:20px;--size:18px;--tone:#fff">✧</span>
+    <span class="flake" style="--x:54%;--delay:-7s;--duration:19s;--drift:-34px;--size:24px;--tone:#fff">❆</span>
+    <span class="flake" style="--x:64%;--delay:-15s;--duration:24s;--drift:28px;--size:13px;--tone:#d7b96e">❄</span>
+    <span class="flake" style="--x:74%;--delay:-4s;--duration:17s;--drift:-22px;--size:20px;--tone:#fff">❅</span>
+    <span class="flake" style="--x:84%;--delay:-21s;--duration:29s;--drift:38px;--size:16px;--tone:#d9f2e3">✦</span>
+    <span class="flake" style="--x:94%;--delay:-9s;--duration:20s;--drift:-30px;--size:23px;--tone:#fff">❄</span>
+    <span class="bauble" style="--x:18%;--delay:-16s;--duration:27s;--drift:34px;--size:10px;--tone:#b83b43"></span>
+    <span class="bauble" style="--x:48%;--delay:-3s;--duration:18s;--drift:-24px;--size:8px;--tone:#dfbd67"></span>
+    <span class="bauble" style="--x:79%;--delay:-12s;--duration:22s;--drift:30px;--size:10px;--tone:#24754d"></span>
+  </div>
   <div class="page">
     <header>
-      <div class="holiday-strip"><span aria-hidden="true">✦</span> Temporada navideña · Tecnología para compartir momentos <span aria-hidden="true">✦</span></div>
       <a class="brand" href="../index.html" aria-label="Volver a la página principal de Starlink Colombia, Distribuidor">
         <img src="../starlink-icon.png" alt="">
         <span class="brand-name">STARLINK<small>COLOMBIA</small></span>

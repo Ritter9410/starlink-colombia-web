@@ -1,0 +1,85 @@
+/* Decoración navideña animada, presente en todo el sitio. */
+.holiday-fall {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.holiday-fall .flake,
+.holiday-fall .bauble {
+  position: absolute;
+  top: -9vh;
+  left: var(--x);
+  animation: holiday-fall var(--duration, 15s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+.holiday-fall .flake {
+  color: var(--tone, #fff);
+  font-size: var(--size, 18px);
+  line-height: 1;
+  opacity: var(--opacity, .68);
+  -webkit-text-stroke: .35px rgba(20,65,46,.25);
+  text-shadow: 0 1px 5px rgba(18,38,30,.28), 0 0 16px rgba(214,232,255,.24);
+}
+
+.holiday-fall .bauble {
+  width: var(--size, 10px);
+  height: calc(var(--size, 10px) * 1.14);
+  border: 1px solid rgba(255,255,255,.62);
+  border-radius: 48% 48% 52% 52%;
+  background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.95), transparent 19%), var(--tone, #b83b43);
+  box-shadow: 0 2px 9px rgba(12,25,35,.2), inset -2px -3px 5px rgba(0,0,0,.18);
+  opacity: .86;
+}
+
+.holiday-fall .bauble::before {
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border: 1px solid rgba(255,255,255,.74);
+  border-radius: 2px 2px 0 0;
+  content: "";
+}
+
+.holiday-season.purchase-page {
+  background-color: #f7f7f4;
+  background-image: radial-gradient(ellipse at 8% 6%, rgba(218,238,225,.48), transparent 32%), radial-gradient(ellipse at 96% 60%, rgba(255,224,220,.28), transparent 30%);
+}
+
+.holiday-season.purchase-page header {
+  background: rgba(9,48,36,.92);
+  border-bottom-color: rgba(228,194,118,.35);
+}
+
+.holiday-season.purchase-page header .brand,
+.holiday-season.purchase-page .header-cart { color: #fff7e4; }
+
+.holiday-season.purchase-page .header-cart { border-color: rgba(228,194,118,.46); }
+.holiday-season.purchase-page .header-cart-count { background: #ad3440; }
+.holiday-season.purchase-page .eyebrow { color: #ad3440; }
+.holiday-season.purchase-page .eyebrow::before { background: #d7b96e; }
+.holiday-season.purchase-page .pay { background: linear-gradient(135deg,#b53a45,#8d2734); }
+.holiday-season.purchase-page .pay:hover { background: linear-gradient(135deg,#c14a53,#9b2d3b); }
+.holiday-season.purchase-page .product-features { border-color: rgba(15,89,60,.16); }
+.holiday-season.purchase-page .product-feature::before { background: #ad3440;box-shadow: 0 0 0 4px rgba(173,52,64,.09); }
+
+.holiday-season.advisor-page { background-image: radial-gradient(ellipse at 50% 0%,rgba(18,84,57,.22),transparent 46%),radial-gradient(ellipse at 96% 80%,rgba(155,46,58,.14),transparent 36%),radial-gradient(ellipse at 16% 0%,rgba(25,95,153,.2),transparent 38%),#07121e; }
+
+@keyframes holiday-fall {
+  from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  to { transform: translate3d(var(--drift, 24px), 112vh, 0) rotate(460deg); }
+}
+
+@media (max-width: 680px) {
+  .holiday-fall .flake { text-shadow: 0 1px 6px rgba(255,255,255,.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-fall { display: none; }
+}

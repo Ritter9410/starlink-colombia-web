@@ -1271,8 +1271,7 @@
     @media (max-width:360px) { #equipos .product-card .v5-launch-badge { padding:6px 7px;font-size:7px;letter-spacing:.03em; } }
     /* Temporada navideña */
     :root { --holiday-green:#0f593c;--holiday-green-light:#1d7952;--holiday-red:#ad3440;--holiday-gold:#e4c276; }
-    .holiday-strip { min-height:34px;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 16px;background:linear-gradient(100deg,#0c4a33,#176544 48%,#0c4a33);border-bottom:1px solid rgba(228,194,118,.48);color:#fff7e4;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center;text-transform:uppercase; }
-    .holiday-strip span { color:var(--holiday-gold);font-size:13px; }
+    body.holiday-home { background-color:#f7f7f4;background-image:radial-gradient(ellipse at 8% 12%,rgba(218,238,225,.42),transparent 30%),radial-gradient(ellipse at 94% 46%,rgba(255,224,220,.3),transparent 28%); }
     header { background:rgba(9,48,36,.84);border-bottom-color:rgba(228,194,118,.28); }
     .nav-links { color:#f3f4ec; }
     .nav-links a:hover { color:#f0cf82; }
@@ -1290,14 +1289,39 @@
     .step-num,.fit-symbol { background:rgba(228,194,118,.14);color:#f0d48f; }
     .stock { color:#b8efca!important; }
     .stock:before { background:#83d5a0;box-shadow:0 0 10px rgba(131,213,160,.65); }
-    .holiday-sparkle { position:fixed;z-index:1;top:112px;right:clamp(12px,3vw,42px);pointer-events:none;color:rgba(241,211,141,.46);font-size:22px;text-shadow:0 0 18px rgba(241,211,141,.35); }
-    @media (max-width:680px) { .holiday-strip { min-height:30px;padding:6px 8px;font-size:8px;letter-spacing:.07em; } }
-    @media (prefers-reduced-motion: reduce) { .holiday-sparkle { display:none; } }
+    .holiday-home .cta-box { background:linear-gradient(125deg,#0e573b,#176947);border:1px solid rgba(228,194,118,.45);color:#fff8e8; }
+    .holiday-home .cta-box p { color:#d9eadf; }
+    .holiday-home footer { background:linear-gradient(130deg,#0d392a,#10271f);border-top:1px solid rgba(228,194,118,.35);color:#fff8e8; }
+    .holiday-home .footer-copy,.holiday-home .footer-links { color:#d6e6db; }
+    .holiday-home .footer-bottom { border-color:rgba(228,194,118,.2);color:#b5c9bd; }
+    .holiday-home .footer-links a:hover,.holiday-home .footer-bottom a:hover { color:#f0cf82; }
   </style>
+  <link rel="stylesheet" href="./holiday-season.css">
 </head>
-<body>
+<body class="holiday-season holiday-home">
+  <div class="holiday-fall" aria-hidden="true">
+    <span class="flake" style="--x:3%;--delay:-7s;--duration:17s;--drift:32px;--size:19px;--tone:#fff;--opacity:.72">❄</span>
+    <span class="flake" style="--x:9%;--delay:-12s;--duration:22s;--drift:-28px;--size:13px;--tone:#e4c276">✦</span>
+    <span class="flake" style="--x:15%;--delay:-3s;--duration:15s;--drift:38px;--size:22px;--tone:#fff">❅</span>
+    <span class="flake" style="--x:21%;--delay:-16s;--duration:25s;--drift:-22px;--size:16px;--tone:#d9f2e3">❄</span>
+    <span class="flake" style="--x:27%;--delay:-9s;--duration:19s;--drift:26px;--size:12px;--tone:#f2d68d">✧</span>
+    <span class="flake" style="--x:33%;--delay:-1s;--duration:16s;--drift:-36px;--size:20px;--tone:#fff">❆</span>
+    <span class="flake" style="--x:39%;--delay:-14s;--duration:23s;--drift:30px;--size:14px;--tone:#d9f2e3">❄</span>
+    <span class="flake" style="--x:45%;--delay:-5s;--duration:18s;--drift:-20px;--size:24px;--tone:#fff">❅</span>
+    <span class="flake" style="--x:51%;--delay:-18s;--duration:27s;--drift:34px;--size:14px;--tone:#e4c276">✦</span>
+    <span class="flake" style="--x:57%;--delay:-10s;--duration:20s;--drift:-30px;--size:18px;--tone:#fff">❄</span>
+    <span class="flake" style="--x:63%;--delay:-2s;--duration:16s;--drift:22px;--size:12px;--tone:#d9f2e3">✧</span>
+    <span class="flake" style="--x:69%;--delay:-13s;--duration:22s;--drift:-42px;--size:23px;--tone:#fff">❆</span>
+    <span class="flake" style="--x:75%;--delay:-6s;--duration:18s;--drift:26px;--size:15px;--tone:#f2d68d">❄</span>
+    <span class="flake" style="--x:81%;--delay:-20s;--duration:28s;--drift:-24px;--size:19px;--tone:#fff">❅</span>
+    <span class="flake" style="--x:87%;--delay:-8s;--duration:19s;--drift:38px;--size:13px;--tone:#d9f2e3">✦</span>
+    <span class="flake" style="--x:93%;--delay:-15s;--duration:24s;--drift:-30px;--size:21px;--tone:#fff">❄</span>
+    <span class="bauble" style="--x:12%;--delay:-17s;--duration:26s;--drift:42px;--size:11px;--tone:#b83b43"></span>
+    <span class="bauble" style="--x:36%;--delay:-4s;--duration:21s;--drift:-34px;--size:8px;--tone:#dfbd67"></span>
+    <span class="bauble" style="--x:61%;--delay:-22s;--duration:30s;--drift:30px;--size:10px;--tone:#24754d"></span>
+    <span class="bauble" style="--x:84%;--delay:-11s;--duration:23s;--drift:-36px;--size:9px;--tone:#b83b43"></span>
+  </div>
   <header>
-    <div class="holiday-strip"><span aria-hidden="true">✦</span> Temporada navideña · Tecnología para compartir momentos <span aria-hidden="true">✦</span></div>
     <div class="wrap nav">
       <a class="brand brand-header" href="#inicio" aria-label="Starlink Colombia, inicio">
         <img class="starlink-symbol starlink-icon" src="./starlink-icon.png" alt="" aria-hidden="true">
@@ -1330,7 +1354,6 @@
     </section>
   </header>
   <main>
-    <span class="holiday-sparkle" aria-hidden="true">✧</span>
     <section class="hero" id="inicio">
       <div class="hero-orbit" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="auto" tabindex="-1"><source src="./starlink-orbit.mp4" type="video/mp4"><source src="./starlink-orbit-enhanced.mp4" type="video/mp4"></video></div>
       <div class="wrap hero-grid availability-only">
