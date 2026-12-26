@@ -1300,8 +1300,12 @@
     .social-follow-card { position:relative;width:min(360px,100%);padding:25px 22px 20px;border:1px solid rgba(215,185,110,.7);border-radius:20px;background:linear-gradient(145deg,#fffefa,#f3f6f1);box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px 0 #fff;text-align:center;color:#14251b;animation:social-pop-in .22s ease-out; }
     .social-follow-close { position:absolute;top:10px;right:10px;display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(20,37,27,.12);border-radius:50%;background:#fff;color:#22372b;font-size:20px;line-height:1;cursor:pointer; }
     .social-follow-close:hover { background:#edf3ed;border-color:rgba(15,89,60,.32); }
-    .social-follow-mark { display:grid;place-items:center;width:42px;height:42px;margin:0 auto 12px;border:1px solid rgba(228,194,118,.72);border-radius:15px;background:linear-gradient(145deg,#10583c,#0b3d2b);color:#f3d58c;font-size:22px;box-shadow:0 7px 16px rgba(10,67,44,.18); }
-    .social-follow-card .eyebrow { justify-content:center;margin-bottom:8px;color:#a63340; }
+    .social-follow-brand { display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 15px;color:#123d2b; }
+    .social-follow-brand img { width:42px;height:42px;flex:none;object-fit:contain; }
+    .social-follow-brand-name { display:flex;flex-direction:column;gap:4px;text-align:left; }
+    .social-follow-brand-name strong { font-size:15px;font-weight:750;letter-spacing:.13em;line-height:1; }
+    .social-follow-brand-name small { color:#69766d;font-size:7px;font-weight:750;letter-spacing:.25em;line-height:1; }
+    .social-follow-brand-official { max-width:65px;margin-left:1px;padding-left:8px;border-left:1px solid rgba(18,61,43,.28);font-size:8px;font-weight:700;letter-spacing:.04em;line-height:1.2;text-align:left; }
     .social-follow-card h2 { margin:0 25px 8px;font-size:25px;line-height:1.05;letter-spacing:-.05em;color:#14251b; }
     .social-follow-card p { margin:0 auto 17px;max-width:30ch;color:#5f6b62;font-size:12px;line-height:1.55; }
     .social-follow-links { display:grid;grid-template-columns:1fr 1fr;gap:9px; }
@@ -2055,8 +2059,11 @@
   <div class="social-follow-backdrop" id="socialFollowModal" role="dialog" aria-modal="true" aria-labelledby="socialFollowTitle" aria-describedby="socialFollowIntro">
     <section class="social-follow-card">
       <button class="social-follow-close" id="socialFollowClose" type="button" aria-label="Cerrar ventana de redes sociales">×</button>
-      <div class="social-follow-mark" aria-hidden="true">✦</div>
-      <div class="eyebrow">Starlink Colombia</div>
+      <div class="social-follow-brand" aria-label="Starlink Colombia, distribuidor">
+        <img src="./starlink-icon.png" alt="" aria-hidden="true">
+        <span class="social-follow-brand-name"><strong>STARLINK</strong><small>COLOMBIA</small></span>
+        <span class="social-follow-brand-official">Distribuidor</span>
+      </div>
       <h2 id="socialFollowTitle">Síguenos en redes</h2>
       <p id="socialFollowIntro">Entérate de novedades, lanzamientos y contenido de Starlink Colombia.</p>
       <div class="social-follow-links">
