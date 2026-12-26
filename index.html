@@ -1295,6 +1295,24 @@
     .holiday-home .footer-copy,.holiday-home .footer-links { color:#d6e6db; }
     .holiday-home .footer-bottom { border-color:rgba(228,194,118,.2);color:#b5c9bd; }
     .holiday-home .footer-links a:hover,.holiday-home .footer-bottom a:hover { color:#f0cf82; }
+    .social-follow-backdrop { position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;background:rgba(5,13,9,.56);backdrop-filter:blur(3px); }
+    .social-follow-backdrop.open { display:grid; }
+    .social-follow-card { position:relative;width:min(360px,100%);padding:25px 22px 20px;border:1px solid rgba(215,185,110,.7);border-radius:20px;background:linear-gradient(145deg,#fffefa,#f3f6f1);box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px 0 #fff;text-align:center;color:#14251b;animation:social-pop-in .22s ease-out; }
+    .social-follow-close { position:absolute;top:10px;right:10px;display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(20,37,27,.12);border-radius:50%;background:#fff;color:#22372b;font-size:20px;line-height:1;cursor:pointer; }
+    .social-follow-close:hover { background:#edf3ed;border-color:rgba(15,89,60,.32); }
+    .social-follow-mark { display:grid;place-items:center;width:42px;height:42px;margin:0 auto 12px;border:1px solid rgba(228,194,118,.72);border-radius:15px;background:linear-gradient(145deg,#10583c,#0b3d2b);color:#f3d58c;font-size:22px;box-shadow:0 7px 16px rgba(10,67,44,.18); }
+    .social-follow-card .eyebrow { justify-content:center;margin-bottom:8px;color:#a63340; }
+    .social-follow-card h2 { margin:0 25px 8px;font-size:25px;line-height:1.05;letter-spacing:-.05em;color:#14251b; }
+    .social-follow-card p { margin:0 auto 17px;max-width:30ch;color:#5f6b62;font-size:12px;line-height:1.55; }
+    .social-follow-links { display:grid;grid-template-columns:1fr 1fr;gap:9px; }
+    .social-follow-link { display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px 11px;border:1px solid transparent;border-radius:12px;color:#fff!important;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 5px 12px rgba(16,27,54,.1);transition:transform .18s,filter .18s; }
+    .social-follow-link:hover { transform:translateY(-2px);filter:brightness(1.08); }
+    .social-follow-link svg { width:16px;height:16px;flex:none; }
+    .social-follow-link.facebook { background:#1769d2; }
+    .social-follow-link.tiktok { background:#111820;border-color:rgba(255,255,255,.1); }
+    @keyframes social-pop-in { from { opacity:0;transform:translateY(8px) scale(.97); } to { opacity:1;transform:translateY(0) scale(1); } }
+    @media (max-width:360px) { .social-follow-card { padding:22px 16px 17px; } .social-follow-links { gap:7px; } .social-follow-link { gap:6px;padding-inline:7px;font-size:11px; } }
+    @media (prefers-reduced-motion:reduce) { .social-follow-card { animation:none; } .social-follow-link { transition:none; } }
   </style>
   <link rel="stylesheet" href="./holiday-season.css">
 </head>
@@ -2034,6 +2052,25 @@
     <div class="footer-main"><div><a class="brand" href="#inicio"><span class="brand-mark"><img class="starlink-icon" src="./starlink-icon.png" alt="" aria-hidden="true"></span><span>STARLINK<small>COLOMBIA</small></span></a><p class="footer-copy">Venta de antenas Starlink Mini X, Standard 4 x y Standard V5, más accesorios compatibles. Consulta disponibilidad, precio y entrega para tu ubicación.</p><a class="footer-email" href="mailto:ventas@starlink-colombia.co">ventas@starlink-colombia.co</a></div><nav class="footer-links" aria-label="Enlaces del pie de página"><a href="#equipos">Equipos</a><a href="#servicio">Servicio</a><a href="#community">Starlink Community</a><a href="#blog">Blog</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Cotizar</a></nav></div>
     <div class="footer-bottom"><span>© <span id="year"></span> Starlink Colombia</span><span>Distribuidor. Starlink es una marca de SpaceX.</span></div>
   </div></footer>
+  <div class="social-follow-backdrop" id="socialFollowModal" role="dialog" aria-modal="true" aria-labelledby="socialFollowTitle" aria-describedby="socialFollowIntro">
+    <section class="social-follow-card">
+      <button class="social-follow-close" id="socialFollowClose" type="button" aria-label="Cerrar ventana de redes sociales">×</button>
+      <div class="social-follow-mark" aria-hidden="true">✦</div>
+      <div class="eyebrow">Starlink Colombia</div>
+      <h2 id="socialFollowTitle">Síguenos en redes</h2>
+      <p id="socialFollowIntro">Entérate de novedades, lanzamientos y contenido de Starlink Colombia.</p>
+      <div class="social-follow-links">
+        <a class="social-follow-link facebook" href="https://www.facebook.com/profile.php?id=61598029645278" target="_blank" rel="noopener noreferrer" aria-label="Abrir Starlink Colombia en Facebook en una pestaña nueva">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.2v3.2H10V21h3.4Z"/></svg>
+          Facebook
+        </a>
+        <a class="social-follow-link tiktok" href="https://www.tiktok.com/@starlinkcolombia.oficial" target="_blank" rel="noopener noreferrer" aria-label="Abrir Starlink Colombia en TikTok en una pestaña nueva">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 7.6a5.4 5.4 0 0 1-3.3-3.8V3h-3.3v12.1a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6 0 .8.1V9.4a6 6 0 1 0 5 5.9V9a8.7 8.7 0 0 0 4.9 1.5V7.2c-.6 0-1.1-.1-1.6-.3Z"/></svg>
+          TikTok
+        </a>
+      </div>
+    </section>
+  </div>
   <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><div class="eyebrow">Hablemos de tu conexión</div><h2 id="modalTitle">Solicita tu cotización.</h2><p class="modal-intro">Déjanos tus datos y el equipo de tu interés. Te ayudaremos a confirmar disponibilidad, precio y entrega.</p>
       <form id="quoteForm"><div class="form-grid">
@@ -2103,6 +2140,9 @@
 
     const modal = document.getElementById('quoteModal');
     const plansModal = document.getElementById('plansModal');
+    const socialFollowModal = document.getElementById('socialFollowModal');
+    const socialFollowClose = document.getElementById('socialFollowClose');
+    const socialFollowStorageKey = 'starlinkcol-social-follow-dismissed';
     const form = document.getElementById('quoteForm');
     const status = document.getElementById('formStatus');
     const productSelect = document.getElementById('product');
@@ -2125,6 +2165,37 @@
     const municipalitySelect = document.getElementById('coverageMunicipality');
     let toastTimer;
     let pendingWhatsAppMessage = '';
+
+    function closeSocialFollowModal() {
+      socialFollowModal.classList.remove('open');
+      try { sessionStorage.setItem(socialFollowStorageKey, 'true'); } catch {}
+      document.body.style.overflow = modal.classList.contains('open') || plansModal.classList.contains('open') ? 'hidden' : '';
+    }
+    function openSocialFollowModal() {
+      socialFollowModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      socialFollowClose.focus();
+    }
+    socialFollowClose.addEventListener('click', closeSocialFollowModal);
+    socialFollowModal.addEventListener('click', event => {
+      if (event.target === socialFollowModal) closeSocialFollowModal();
+    });
+    socialFollowModal.querySelector('.social-follow-card').addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(socialFollowModal.querySelectorAll('button, a[href]')).filter(element => !element.disabled);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    let socialFollowDismissed = false;
+    try { socialFollowDismissed = sessionStorage.getItem(socialFollowStorageKey) === 'true'; } catch {}
+    if (!socialFollowDismissed) setTimeout(openSocialFollowModal, 250);
 
     const CATALOG = {
       'kit-puente-inalambrico-3-1-km': { name: 'Kit De Puente Inalámbrico Punto A Punto Wifi 3.1 Km Para Starlink', price: 420000, stock: 99 },
@@ -2749,7 +2820,8 @@
     modal.addEventListener('click', event => { if (event.target === modal) closeQuote(); });
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      if (plansModal.classList.contains('open')) closePlansModal();
+      if (socialFollowModal.classList.contains('open')) closeSocialFollowModal();
+      else if (plansModal.classList.contains('open')) closePlansModal();
       else if (modal.classList.contains('open')) closeQuote();
       else closeCart();
     });
