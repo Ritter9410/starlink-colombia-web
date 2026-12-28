@@ -71,8 +71,6 @@
     .price { display: flex; align-items: baseline; gap: 10px; margin: 28px 0 6px; }
     .price strong { font-size: clamp(30px, 4vw, 38px); letter-spacing: -.05em; }
     .price span { color: var(--muted); font-size: 12px; }
-    .price .price-before { color: var(--muted); font-size: clamp(15px, 2vw, 19px); font-weight: 750; white-space: nowrap; }
-    .price strong.price-sale { color: #b3222f; }
     .add-cart-inline { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-left: 2px; padding: 0 10px; border: 1px solid rgba(49,85,217,.2); border-radius: 999px; background: #eef1ff; color: #2946bd; font-size: 11px; font-weight: 800; white-space: nowrap; cursor: pointer; }
     .add-cart-inline:hover { background: #e0e7ff; }
     .add-cart-inline svg { width: 15px; height: 15px; }
@@ -191,7 +189,7 @@
             <select id="productVariantSelect" aria-label="Selecciona la longitud del cable"></select>
           </div>
           <div class="price-row">
-            <div class="price"><del id="originalPrice" class="price-before" hidden></del><strong id="totalPrice">$1.199.000</strong><span>COP</span><button class="add-cart-inline" id="addToCartButton" type="button" aria-label="Agregar este producto al carrito"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>Agregar</button></div>
+            <div class="price"><strong id="totalPrice">$1.199.000</strong><span>COP</span><button class="add-cart-inline" id="addToCartButton" type="button" aria-label="Agregar este producto al carrito"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>Agregar</button></div>
             <div class="quantity">
               <span>Cantidad</span>
               <div class="quantity-control" aria-label="Cantidad del producto">
@@ -229,7 +227,7 @@
         'kit-puente-inalambrico-3-1-km': {
           name: 'Kit De Puente Inalámbrico Punto A Punto Wifi 3.1 Km Para Starlink', tag: 'Accesorio · Puente inalámbrico',
           description: 'Kit de dos equipos Tenda OS3 para conectar dos puntos mediante un enlace WiFi. Se enlazan automáticamente al encenderlos y permiten orientar la conexión con sus indicadores LED. El alcance depende de la línea de vista y las condiciones de instalación.',
-          price: 294000, originalPrice: 420000, stock: 99,
+          price: 420000, stock: 99,
           features: [
             'Conexión automática entre los dos equipos al encenderlos y orientarlos.',
             'Antena direccional de 12 dBi y amplificador de 100 mW, según las imágenes suministradas.',
@@ -259,7 +257,7 @@
         'power-bank': {
           name: 'Power Bank Imenso IMS-618S de 60.000 mAh y 100W de potencia', tag: 'Accesorio · Batería',
           description: 'Power Bank portátil de 60.000 mAh y 100W de potencia. Escríbenos para confirmar compatibilidad y disponibilidad para tu instalación.',
-          price: 209930, originalPrice: 299900, stock: 99,
+          price: 299900, stock: 99,
           images: [
             ['../powerbank-imenso-view-1.png', 'Power Bank Imenso IMS-618S con asa naranja y puertos USB'],
             ['../powerbank-imenso-view-2.png', 'Vista frontal del Power Bank Imenso IMS-618S'],
@@ -269,7 +267,7 @@
         'peakdo-linkpower-1': {
           name: 'Power Bank Peakdo Linkpower 1 27.500 mAh para Starlink Mini', tag: 'Accesorio · Batería Starlink Mini',
           description: 'Batería portátil Peakdo Linkpower 1 de 27.500 mAh (99 Wh), indicada para Starlink Mini. Incluye base de montaje.',
-          price: 315000, originalPrice: 450000, stock: 99,
+          price: 450000, stock: 99,
           images: [
             ['../peakdo-linkpower-1-view-1.png', 'Power Bank Peakdo Linkpower 1 con su base de montaje, sin fondo'],
             ['../peakdo-linkpower-1-view-2.png', 'Vista posterior del Power Bank Peakdo Linkpower 1 y su base, sin fondo']
@@ -278,7 +276,7 @@
         'apowking-r100': {
           name: 'Generador Solar Apowking de 200 W de Pico, 100 W de Potencia', tag: 'Accesorio · Batería solar',
           description: 'Estación portátil de energía con batería de 146 Wh y panel solar plegable de 40 W. Potencia nominal de 100 W y pico de 200 W.',
-          price: 395863, originalPrice: 565518, stock: 99,
+          price: 565518, stock: 99,
           images: [
             ['../apowking-r100-view-1.png', 'Generador solar Apowking con su panel solar plegable'],
             ['../apowking-r100-view-2.png', 'Vista cercana de la batería portátil Apowking con pantalla y puertos'],
@@ -289,7 +287,7 @@
         'ecoflow-river-2-max': {
           name: 'Estación de energía portátil EcoFlow RIVER 2 Max 500 W', tag: 'Accesorio · Batería portátil',
           description: 'Estación de energía portátil EcoFlow de 499 Wh y salida de 500 W, diseñada para alimentar dispositivos y equipos compatibles.',
-          price: 1050000, originalPrice: 1500000, stock: 99,
+          price: 1500000, stock: 99,
           images: [
             ['../ecoflow-river-2-max-view-1.png', 'Frente de la estación portátil EcoFlow RIVER 2 Max'],
             ['../ecoflow-river-2-max-view-2.png', 'Parte posterior de la estación EcoFlow RIVER 2 Max'],
@@ -300,7 +298,7 @@
         'anker-solix-c200-dc': {
           name: 'Estación de Energía Portátil Anker SOLIX C200 DC, 192Wh, 200W', tag: 'Accesorio · Batería portátil',
           description: 'Estación portátil Anker SOLIX C200 DC de 192 Wh y salida total de 200 W para cargar dispositivos y equipos compatibles.',
-          price: 531580, originalPrice: 759400, stock: 99,
+          price: 759400, stock: 99,
           images: [
             ['../anker-solix-c200-dc-view-1.webp', 'Estación Anker SOLIX C200 DC conectada a varios dispositivos'],
             ['../anker-solix-c200-dc-view-2.webp', 'Vista frontal de la estación portátil Anker SOLIX C200 DC'],
@@ -312,7 +310,7 @@
         'mini-fixed-mount': {
           name: 'Soporte de montaje fijo Starlink Mini con brazo largo ajustable para canal de acero, adaptador para pared y techo', tag: 'Accesorio · Soporte',
           description: 'Soporte de brazo largo ajustable para instalar tu Starlink Mini en pared o techo. Incluye adaptador y herrajes de montaje.',
-          price: 105000, originalPrice: 150000, stock: 99,
+          price: 150000, stock: 99,
           images: [
             ['../starlink-mini-mount-kit-transparent.png', 'Piezas del soporte fijo Starlink Mini con brazo ajustable, adaptadores y tornillos'],
             ['../starlink-mini-mount-roof-view.jpg', 'Starlink Mini con brazo de montaje instalado en la parte alta de un techo'],
@@ -323,7 +321,7 @@
         'starlink-mini-rv-mount': {
           name: 'Kit de Montaje para Starlink Mini para RV, Yate, Caravana - Soporte para Techo y Abrazadera para Poste con Tubo de Aleación de Aluminio', tag: 'Accesorio · Soporte para RV y poste',
           description: 'Soporte para montar Starlink Mini en RV, yate o caravana. Incluye abrazadera para poste y tubo de aleación de aluminio. Confirma el diámetro del tubo y las piezas incluidas con un asesor antes de comprar.',
-          price: 105000, originalPrice: 150000, stock: 99,
+          price: 150000, stock: 99,
           images: [
             ['../starlink-mini-rv-mount-kit.png', 'Kit de montaje para Starlink Mini con soporte de aluminio, abrazadera y herrajes, sin fondo'],
             ['../starlink-mini-rv-mount-pole.png', 'Vista del tubo de aluminio y la abrazadera para poste, sin fondo'],
@@ -335,7 +333,7 @@
         'starlink-pivot-mount': {
           name: 'Soporte Giratorio Metálico Pivot Starlink V4 Gen 3 Gris Oscuro', tag: 'Accesorio · Soporte Pivot',
           description: 'Soporte Pivot metálico gris oscuro para montar y orientar antenas Starlink V4 y Gen 3. Consulta compatibilidad y opciones de instalación con un asesor.',
-          price: 167930, originalPrice: 239900, stock: 99,
+          price: 239900, stock: 99,
           images: [
             ['../starlink-pivot-mount-view-1.png', 'Soporte Pivot Starlink metálico gris oscuro, vista frontal sobre fondo transparente'],
             ['../starlink-pivot-mount-view-2.png', 'Soporte Pivot Starlink instalado en una antena, vista lateral sobre fondo transparente'],
@@ -347,7 +345,7 @@
         'starlink-mini-roof-swivel': {
           name: 'Soporte Giratorio Starlink Mini Para Techo', tag: 'Accesorio · Soporte para techo',
           description: 'Soporte giratorio para instalar Starlink Mini en techo. Incluye mástil, adaptador y herrajes de montaje. Verifica las medidas del espacio de instalación antes de comprar.',
-          price: 90083, originalPrice: 128690, stock: 99,
+          price: 128690, stock: 99,
           images: [
             ['../starlink-mini-roof-swivel-view-1.png', 'Soporte giratorio oscuro para instalar Starlink Mini en el techo, sin fondo'],
             ['../starlink-mini-roof-swivel-view-3.png', 'Piezas incluidas del soporte giratorio para Starlink Mini, sin fondo'],
@@ -358,7 +356,7 @@
         'starlink-v4-tripod': {
           name: 'Soporte para trípode Starlink (V4), con adaptador, altura y inclinación ajustables, portátil y resistente', tag: 'Accesorio · Trípode ajustable V4',
           description: 'Trípode portátil y resistente para Starlink V4. Incluye adaptador, permite ajustar la altura y la inclinación, y sus patas plegables facilitan el transporte para usarlo en casa, al aire libre o de acampada.',
-          price: 235200, originalPrice: 336000, stock: 99,
+          price: 336000, stock: 99,
           images: [
             ['../starlink-v4-tripod-view-1.png', 'Soporte trípode Starlink V4 ajustable, vista completa sin fondo'],
             ['../starlink-v4-tripod-view-2.png', 'Antena Starlink instalada sobre el trípode V4, sin fondo'],
@@ -368,7 +366,7 @@
         'starlink-mini-tripod-kit': {
           name: 'Soporte de Trípode Mini Starlink, Kit de Montaje de Poste para Satélite con Altura e Inclinación Ajustables, con Adaptador de Tubo Original, Portátil', tag: 'Accesorio · Trípode Starlink Mini',
           description: 'Kit portátil para montar Starlink Mini sobre un poste o trípode. Permite ajustar la altura y la inclinación e incluye el adaptador de tubo original y un bloque de aluminio para la antena. Compacto y resistente, es útil en casa, en el jardín, el parque o al acampar.',
-          price: 83300, originalPrice: 119000, stock: 99,
+          price: 119000, stock: 99,
           features: [
             'Muy portátil, compacto y resistente.',
             'Materiales de gran calidad para uso al aire libre.',
@@ -385,10 +383,10 @@
         'dc-extension-cable-55x21': {
           name: 'Cable de extensión de alimentación de CC de 5,5 mm x 2,1 mm, con conectores macho y hembra de cobre puro', tag: 'Accesorio · Cable de alimentación',
           description: 'Cable de extensión de alimentación DC con conectores macho y hembra de barril de 5,5 × 2,1 mm y conductores de cobre puro. Selecciona 5 o 10 metros para ver el precio correspondiente.',
-          price: 45500, originalPrice: 65000, stock: 99,
+          price: 65000, stock: 99,
           variants: [
-            { id: 'dc-extension-cable-55x21-5m', label: '5 metros', price: 45500, originalPrice: 65000, stock: 99, name: 'Cable de extensión de alimentación de CC de 5,5 mm x 2,1 mm, con conectores macho y hembra de cobre puro — 5 metros' },
-            { id: 'dc-extension-cable-55x21', label: '10 metros', price: 73500, originalPrice: 105000, stock: 99, name: 'Cable de extensión de alimentación de CC de 5,5 mm x 2,1 mm, con conectores macho y hembra de cobre puro — 10 metros' }
+            { id: 'dc-extension-cable-55x21-5m', label: '5 metros', price: 65000, stock: 99, name: 'Cable de extensión de alimentación de CC de 5,5 mm x 2,1 mm, con conectores macho y hembra de cobre puro — 5 metros' },
+            { id: 'dc-extension-cable-55x21', label: '10 metros', price: 105000, stock: 99, name: 'Cable de extensión de alimentación de CC de 5,5 mm x 2,1 mm, con conectores macho y hembra de cobre puro — 10 metros' }
           ],
           images: [
             ['../dc-extension-cable-55x21-view-1.png', 'Cable de extensión DC enrollado con conectores macho y hembra, sin fondo']
@@ -397,7 +395,7 @@
         ventosa: {
           name: 'Soporte ventosa para Starlink Mini', tag: 'Accesorio Starlink',
           description: 'Colores disponibles: blanco y negro. Soporte interior de brazo ajustable y doble ventosa para Starlink Mini.',
-          price: 84000, originalPrice: 120000, stock: 99,
+          price: 120000, stock: 99,
           images: [
             ['../starlink-suction-mount-main.png', 'Soporte articulado negro de ventosas para Starlink Mini, con ejemplo de montaje, fondo transparente'],
             ['../soporte-ventosa-mini-2.png', 'Starlink Mini montada sobre el soporte de doble ventosa desde otro ángulo'],
@@ -408,7 +406,7 @@
         'ethernet-adapter': {
           name: 'Starlink Ethernet Satelital Red Adapter', tag: 'Accesorio Starlink',
           description: 'Soporta velocidades de transmisión de hasta 1 Gbps para la transferencia de datos entre dispositivos de red.',
-          price: 80500, originalPrice: 115000, stock: 99,
+          price: 115000, stock: 99,
           images: [
             ['../starlink-ethernet-adapter-view-1.png', 'Adaptador Ethernet Starlink con sus cables y conectores'],
             ['../starlink-ethernet-adapter-view-2.png', 'Vista cercana del adaptador Ethernet Starlink'],
@@ -418,7 +416,7 @@
         'mini-usbc-dc-cable': {
           name: 'Cable de Poder USB-C a DC 5.5 mm para Starlink Mini 5 m Gris VTA', tag: 'Accesorio · Cable Starlink Mini',
           description: 'Cable de poder gris de 5 metros con conexión USB-C a DC 5.5 mm, compatible con Starlink Mini.',
-          price: 62230, originalPrice: 88900, stock: 99,
+          price: 88900, stock: 99,
           images: [
             ['../mini-usbc-dc-cable-view-1.png', 'Cable gris USB-C a DC de 5 metros para Starlink Mini'],
             ['../mini-usbc-dc-cable-view-2.png', 'Detalle de los conectores USB-C y DC 5.5 mm del cable'],
@@ -428,7 +426,7 @@
         'starlink-v4-gen3-mini-cable': {
           name: 'Cable Para Starlink Estándar V4 Gen 3 Y Mini 5 Metros', tag: 'Accesorio · Cable Starlink',
           description: 'Cable gris de 5 metros compatible con Starlink Estándar V4, Gen 3 y Mini.',
-          price: 73500, originalPrice: 105000, stock: 99,
+          price: 105000, stock: 99,
           images: [
             ['../starlink-v4-gen3-mini-cable-view-1.png', 'Cable gris de 5 metros compatible con Starlink Estándar V4, Gen 3 y Mini, enrollado con sus dos conectores'],
             ['../starlink-v4-gen3-mini-cable-view-2.png', 'Detalle de los dos conectores del cable para Starlink'],
@@ -439,7 +437,7 @@
         'starlink-v4-gen3-mini-cable-15m': {
           name: 'Cable Para Starlink Estándar V4 Gen 3 Y Mini 15 Metros', tag: 'Accesorio · Cable Starlink',
           description: 'Cable gris de 15 metros con conectores sellados, publicado para Starlink Estándar V4, Gen 3 y Mini. Comprueba el tipo de conector de tu equipo antes de comprar.',
-          price: 175000, originalPrice: 250000, stock: 99,
+          price: 250000, stock: 99,
           images: [
             ['../starlink-v4-gen3-mini-cable-15m-view-1.png', 'Cable Starlink de 15 metros con conectores impermeables, visto enrollado'],
             ['../starlink-v4-gen3-mini-cable-15m-view-2.png', 'Vista enrollada del cable Starlink de 15 metros y sus dos conectores'],
@@ -450,7 +448,7 @@
         'cable-starlink-gen3-100m': {
           name: 'Cable Starlink Gen 3 100m estándar 4/4X/V3/V4/V5/Mini', tag: 'Accesorio · Cable Starlink',
           description: 'Cable Starlink de 100 metros para los modelos Estándar 4/4X, V3, V4, V5 y Mini, según la compatibilidad indicada para el producto.',
-          price: 346500, originalPrice: 495000, stock: 99,
+          price: 495000, stock: 99,
           images: [
             ['../cable-starlink-gen3-100m.jpg', 'Cable Starlink de 100 metros enrollado, con sus dos conectores']
           ]
@@ -458,7 +456,7 @@
         'starlink-router-mini-g4': {
           name: 'Starlink Router Mini G4 Doble Banda 2.4 Y 5 Ghz Blanco', tag: 'Accesorio · Router Starlink',
           description: 'Router Starlink Mini compacto color blanco, con Wi‑Fi de doble banda de 2,4 GHz y 5 GHz y soporte metálico.',
-          price: 181930, originalPrice: 259900, stock: 99,
+          price: 259900, stock: 99,
           images: [
             ['../starlink-router-mini-g4-view-1.png', 'Router Mini blanco Starlink con soporte metálico, vista frontal de alta resolución'],
             ['../starlink-router-mini-g4-view-2.png', 'Router Mini Starlink visto en ángulo por la parte trasera'],
@@ -470,7 +468,7 @@
         'router-starlink-standard-v4-gen3-wifi6': {
           name: 'Router Starlink - Standard V4 Gen 3 Wifi 6', tag: 'Accesorio · Router Wi-Fi 6',
           description: 'Router Wi‑Fi 6 para Starlink Standard V4 y Gen 3.',
-          price: 385000, originalPrice: 550000, stock: 99,
+          price: 550000, stock: 99,
           images: [
             ['../starlink-router-standard-v4-gen3-wifi6-view-1.webp', 'Router Starlink Standard V4 y Gen 3 Wi-Fi 6 visto de frente'],
             ['../starlink-router-standard-v4-gen3-wifi6-view-2.webp', 'Parte trasera del router Starlink con puertos y conexiones'],
@@ -481,7 +479,7 @@
         'vantisan-car-charger': {
           name: 'Vantisan Cargador Coche Cable 12-48v Para Starlink Mini 5mts', tag: 'Accesorio · Cargador para Starlink Mini',
           description: 'Cargador vehicular Vantisan CS-A301 con cable DC de 5 metros para Starlink Mini, pantalla de voltaje y puertos USB-A QC 3.0 y USB-C PD 3.0. Entrada de 12–48 V.',
-          price: 32480, originalPrice: 46400, stock: 99,
+          price: 46400, stock: 99,
           images: [
             ['../vantisan-car-charger-view-1.png', 'Cargador Vantisan para vehículo y cable de 5 metros para Starlink Mini'],
             ['../vantisan-car-charger-view-2.png', 'Vista frontal del cargador Vantisan con pantalla de voltaje y puertos USB'],
@@ -492,7 +490,7 @@
         'starlink-mini-ac-adapter': {
           name: 'Adaptador de CA para cargador de pared Starlink Mini, fuente de alimentación de 110–240 V AC a 30 V DC compatible con Starlink Mini 12 V', tag: 'Accesorio · Cargador Starlink Mini',
           description: 'Adaptador de pared AC 110–240 V a DC 30 V/2 A (60 W), con cable de 2 m y conector de barril 5,5 × 2,1 mm. Indicado para Starlink Mini.',
-          price: 84000, originalPrice: 120000, stock: 99,
+          price: 120000, stock: 99,
           images: [
             ['../starlink-mini-ac-adapter-view-1.png', 'Adaptador de pared AC/DC con cable y conector Starlink Mini, sin fondo'],
             ['../starlink-mini-ac-adapter-view-2.png', 'Vista frontal del adaptador de pared y su cable enrollado, sin fondo'],
@@ -502,7 +500,7 @@
         'starlink-mini-router-utr251-9v-adapter': {
           name: 'Adaptador AC-DC para cargar Starlink Mini Router UTR-251 Extensor WiFi 9VDC 9V 9.0 voltios Cable adaptador de fuente de alimentación', tag: 'Accesorio · Fuente AC-DC 9 V',
           description: 'Adaptador AC-DC de 9 V anunciado para Starlink Mini Router UTR-251 y extensores WiFi. Verifica que voltaje, polaridad y conector coincidan con tu equipo antes de conectarlo.',
-          price: 61600, originalPrice: 88000, stock: 99,
+          price: 88000, stock: 99,
           images: [
             ['../starlink-mini-router-utr251-9v-adapter-1.jpg', 'Adaptador de corriente AC-DC de 9 voltios con cable y conector'],
             ['../starlink-mini-router-utr251-9v-adapter-2.jpg', 'Adaptador AC-DC conectado a una regleta'],
@@ -513,7 +511,7 @@
         'starlink-mini-backpack': {
           name: 'Mini mochila Starlink, estuche protector de carcasa dura y organizador de accesorios con cerradura TSA y puertos de carga', tag: 'Accesorio · Mochila Starlink Mini',
           description: 'Estuche rígido de transporte para Starlink Mini con organizador de accesorios, cerradura TSA y puertos de carga.',
-          price: 168000, originalPrice: 240000, stock: 99,
+          price: 240000, stock: 99,
           images: [
             ['../starlink-mini-backpack-open.png', 'Mini mochila Starlink abierta y cerrada, con organizador interior y fondo transparente'],
             ['../starlink-mini-backpack-dimensions.png', 'Medidas del estuche rígido para Starlink Mini sobre fondo transparente'],
@@ -526,7 +524,7 @@
         'starlink-mini-magnetic-mount': {
           name: 'Soporte Magnético para Starlink Mini, accesorios para montaje en techo de auto, kit de montaje para techo solar', tag: 'Accesorio · Soporte magnético Mini',
           description: 'Colores disponibles: blanco y negro. Kit de montaje magnético para Starlink Mini. Consulta con un asesor las condiciones de instalación en tu vehículo.',
-          price: 168000, originalPrice: 240000, stock: 99,
+          price: 240000, stock: 99,
           images: [
             ['../starlink-mini-magnetic-mount-white.png', 'Versión blanca del soporte magnético para Starlink Mini, vista frontal sobre fondo transparente'],
             ['../starlink-mini-magnetic-mount-black.png', 'Versión negra del soporte magnético para Starlink Mini, vista frontal sobre fondo transparente'],
@@ -536,10 +534,10 @@
         'starlink-mini-battery-cable': {
           name: 'Cable de Alimentación para Batería Starlink Mini', tag: 'Accesorio · Batería Starlink Mini',
           description: 'Adaptador de batería Starlink Mini de 12–24 V, con anillo de sellado, fusible e interruptor. Selecciona la longitud del cable para ver el precio correspondiente.',
-          price: 49000, originalPrice: 70000, stock: 99,
+          price: 70000, stock: 99,
           variants: [
-            { id: 'starlink-mini-battery-cable-5m', label: '5 metros', price: 49000, originalPrice: 70000, stock: 99, name: 'Cable de Alimentación para Batería Starlink Mini de 5 m, adaptador 12–24 V con anillo de sellado, fusible e interruptor' },
-            { id: 'starlink-mini-battery-cable-10m', label: '10 metros', price: 91000, originalPrice: 130000, stock: 99, name: 'Cable de Alimentación para Batería Starlink Mini de 10 m, adaptador 12–24 V con anillo de sellado, fusible e interruptor' }
+            { id: 'starlink-mini-battery-cable-5m', label: '5 metros', price: 70000, stock: 99, name: 'Cable de Alimentación para Batería Starlink Mini de 5 m, adaptador 12–24 V con anillo de sellado, fusible e interruptor' },
+            { id: 'starlink-mini-battery-cable-10m', label: '10 metros', price: 130000, stock: 99, name: 'Cable de Alimentación para Batería Starlink Mini de 10 m, adaptador 12–24 V con anillo de sellado, fusible e interruptor' }
           ],
           images: [
             ['../starlink-mini-battery-cable-kit.png', 'Cable de alimentación para batería Starlink Mini con interruptor, fusible y terminales de anillo, sin fondo'],
@@ -557,7 +555,6 @@
       const feedback = document.getElementById('feedback');
       const quantityOutput = document.getElementById('quantityOutput');
       const totalPrice = document.getElementById('totalPrice');
-      const originalPrice = document.getElementById('originalPrice');
       const quantityMinus = document.getElementById('quantityMinus');
       const quantityPlus = document.getElementById('quantityPlus');
       const headerCartCount = document.getElementById('headerCartCount');
@@ -665,17 +662,11 @@
       function updateQuantity() {
         const price = currentPrice();
         const stock = currentStock();
-        const isHolidaySale = !['mini-x', 'standard-v4', 'starlink-standard-v5-kit'].includes(productId);
         quantityOutput.textContent = String(quantity);
         totalPrice.textContent = formatCOP(price * quantity);
-        totalPrice.classList.toggle('price-sale', isHolidaySale);
-        originalPrice.hidden = !isHolidaySale;
-        const originalUnitPrice = selectedVariant?.originalPrice ?? products[productId].originalPrice ?? Math.round(price / 0.7);
-        originalPrice.textContent = isHolidaySale ? `Antes ${formatCOP(originalUnitPrice * quantity)}` : '';
         quantityMinus.disabled = quantity <= 1;
         quantityPlus.disabled = quantity >= stock;
-        const saleNote = isHolidaySale ? 'Promoción navideña · 30% de descuento · ' : '';
-        document.getElementById('priceNote').textContent = `${saleNote}${formatCOP(price)} COP por unidad · ${selectedVariant ? selectedVariant.label : stock === 1 ? '1 unidad disponible' : 'elige la cantidad que deseas'}`;
+        document.getElementById('priceNote').textContent = `${formatCOP(price)} COP por unidad · ${selectedVariant ? selectedVariant.label : stock === 1 ? '1 unidad disponible' : 'elige la cantidad que deseas'}`;
         const message = `Hola, quiero hablar con un asesor sobre ${currentName()}. Cantidad: ${quantity}. Total: ${formatCOP(price * quantity)} COP. ¿Me ayudan a confirmar disponibilidad y entrega?`;
         advisorButton.href = `https://wa.me/573159638526?text=${encodeURIComponent(message)}`;
       }
